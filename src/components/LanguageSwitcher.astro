@@ -1,15 +1,19 @@
 ---
-import type { Lang } from '../i18n/translations';
-import { translations } from '../i18n/translations';
+import { content, localePath, locales, type Locale } from "../lib/portfolio";
 
-const lang = (Astro.currentLocale as Lang) ?? 'es';
-const t = translations[lang].lang;
+interface Props {
+  locale: Locale;
+}
+
+// One link per other locale; renders nothing for a single-language site.
+const others = locales.filter((l) => l !== Astro.props.locale);
 ---
 
-<a
-  href={t.switchTo}
-  class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 size-9"
-  aria-label={`${t.label}, ${t.ariaLabel}`}
->
-  {t.label}
-</a>
+{others.map((locale) => {
+  const { language, switchTo } = content(locale).ui;
+  return (
+    <a href={localePath(locale)} hreflang={locale} class="toolbar-button" aria-label={`${language}, ${switchTo}`}>
+      {language}
+    </a>
+  );
+})}

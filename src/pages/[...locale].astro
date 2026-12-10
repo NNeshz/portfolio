@@ -1,0 +1,33 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Intro from "../components/Intro.astro";
+import Now from "../components/Now.astro";
+import Experience from "../components/Experience.astro";
+import Experiments from "../components/Experiments.astro";
+import Contact from "../components/Contact.astro";
+import { locales, portfolio, type Locale } from "../lib/portfolio";
+
+// One page per locale in portfolio.json: the default locale at "/", the rest at "/<locale>/".
+export function getStaticPaths() {
+  return locales.map((locale) => ({
+    params: { locale: locale === portfolio.site.defaultLocale ? undefined : locale },
+    props: { locale },
+  }));
+}
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<Layout locale={locale}>
+  <main class="mx-auto max-w-[620px] px-6 pt-16 pb-24 sm:pt-24 space-y-12">
+    <Intro locale={locale} />
+    <Now locale={locale} />
+    <Experience locale={locale} />
+    <Experiments locale={locale} />
+    <Contact locale={locale} />
+  </main>
+</Layout>

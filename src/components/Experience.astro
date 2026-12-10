@@ -1,26 +1,32 @@
 ---
-import type { Lang } from "../i18n/translations";
-import { translations } from "../i18n/translations";
+import { content, type Locale } from "../lib/portfolio";
 
-const lang = (Astro.currentLocale as Lang) ?? 'es';
-const t = translations[lang].experience;
+interface Props {
+  locale: Locale;
+}
+
+const t = content(Astro.props.locale);
 ---
 
-<section>
-  <h2 class="section-title">{t.title}</h2>
-  {t.jobs.map((job) => (
-    <details class="item">
-      <summary class="item-row">
-        <span class="item-name">{job.company}</span>
-        <span class="item-sub"><span class="item-dot">· </span>{job.summary}</span>
-        <span class="item-meta">{job.years}</span>
-      </summary>
-      <div class="item-body">
-        <p class="text-muted-foreground">{job.role}</p>
-        <ul>
-          {job.points.map((point) => <li>{point}</li>)}
-        </ul>
-      </div>
-    </details>
-  ))}
-</section>
+{t.experience.length > 0 && (
+  <section>
+    <h2 class="section-title">{t.ui.experience}</h2>
+    {t.experience.map((job) => (
+      <details class="item">
+        <summary class="item-row">
+          <span class="item-name">{job.company}</span>
+          <span class="item-sub"><span class="item-dot">· </span>{job.summary}</span>
+          <span class="item-meta">{job.period}</span>
+        </summary>
+        <div class="item-body">
+          <p class="text-muted-foreground">{job.role}</p>
+          {job.points.length > 0 && (
+            <ul>
+              {job.points.map((point) => <li>{point}</li>)}
+            </ul>
+          )}
+        </div>
+      </details>
+    ))}
+  </section>
+)}

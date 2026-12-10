@@ -1,27 +1,36 @@
 ---
-import type { Lang } from "../i18n/translations";
-import { translations } from "../i18n/translations";
+import { content, type Locale } from "../lib/portfolio";
 
-const lang = (Astro.currentLocale as Lang) ?? 'es';
-const t = translations[lang].experiments;
+interface Props {
+  locale: Locale;
+}
+
+const t = content(Astro.props.locale);
 ---
 
-<section>
-  <h2 class="section-title">{t.title}</h2>
-  {t.items.map((item) => (
-    <details class="item">
-      <summary class="item-row">
-        <span class="item-name">{item.title}</span>
-        <span class="item-sub"><span class="item-dot">· </span>{item.summary}</span>
-        <span class="item-meta">{item.stack}</span>
-      </summary>
-      <div class="item-body">
-        <p>{item.description}</p>
-        <p class="text-muted-foreground">
-          {item.tags.join(" · ")} ·{" "}
-          <a href={item.githubUrl} target="_blank" rel="noopener noreferrer" class="link text-foreground">{t.code} ↗</a>
-        </p>
-      </div>
-    </details>
-  ))}
-</section>
+{t.experiments.length > 0 && (
+  <section>
+    <h2 class="section-title">{t.ui.experiments}</h2>
+    {t.experiments.map((item) => (
+      <details class="item">
+        <summary class="item-row">
+          <span class="item-name">{item.name}</span>
+          <span class="item-sub"><span class="item-dot">· </span>{item.summary}</span>
+          <span class="item-meta">{item.stack}</span>
+        </summary>
+        <div class="item-body">
+          <p>{item.description}</p>
+          <p class="text-muted-foreground">
+            {item.tags.join(" · ")}
+            {item.repo && (
+              <>
+                {item.tags.length > 0 && " · "}
+                <a href={item.repo} target="_blank" rel="noopener noreferrer" class="link text-foreground">{t.ui.viewCode} ↗</a>
+              </>
+            )}
+          </p>
+        </div>
+      </details>
+    ))}
+  </section>
+)}
