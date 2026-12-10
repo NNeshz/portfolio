@@ -1,35 +1,87 @@
 # Portfolio — Neftali Hernández
 
-My personal portfolio: a fast, minimal, single-column site built with Astro.
-It leads with what I'm building now (Nelyvo), then experience and experiments,
-with full English/Spanish support.
+A fast, minimal, single-column portfolio built with Astro. It leads with what
+you're building now, then experience and experiments, in as many languages as
+you want. Live at [nneshz.xyz](https://nneshz.xyz).
+
+All the content lives in one file, [`portfolio.json`](./portfolio.json), so you
+can make it yours without touching any code.
+
+## Use it for your own portfolio
+
+1. Fork or clone this repository and install dependencies:
+
+   ```sh
+   bun install
+   ```
+
+2. Edit [`portfolio.json`](./portfolio.json) with your own content (see the
+   reference below).
+3. Replace the images:
+   - `src/assets/`: logos for the badges and screenshots for "Now" (any
+     png, jpg, webp, avif or svg; they are optimized at build time).
+   - `public/card.png`: the social sharing image (1200×630).
+   - `public/logo.svg`: the favicon.
+4. Run `bun dev` and open `http://localhost:4321`.
+5. Deploy the `dist/` folder from `bun run build` to any static host (Vercel,
+   Netlify, Cloudflare Pages, GitHub Pages…).
+
+`portfolio.json` is validated when the site builds: a missing field, a locale
+that doesn't exist, a `{badge}` that isn't defined or an image that can't be
+found stops the build with a message that says what to fix.
+
+## `portfolio.json` reference
+
+| Key | What it is |
+| :-- | :-- |
+| `site.url` | Production URL, used for canonical links, the sitemap, `robots.txt` and social cards. |
+| `site.defaultLocale` | Locale served at `/`. Every other locale is served at `/<locale>/`. |
+| `site.favicon`, `site.ogImage` | Paths of files in `public/`. |
+| `person` | Name, job title and, optionally, email, Twitter/X handle, profile links (`sameAs`) and skills (`knowsAbout`). Used in the header and in the structured data for search engines. |
+| `contact` | Links shown under the last section, e.g. `{ "label": "X", "handle": "@you", "url": "https://x.com/you" }`. |
+| `badges` | Inline badges for the bio, by key: `label`, optional `url` and optional `logo` (a path in `src/assets/`). Without a logo the badge shows the first letter of the label. |
+| `locales.<locale>` | The content of each language (below). Add or remove locales freely; with a single locale, the language switcher disappears. |
+
+Inside each locale:
+
+| Key | What it is |
+| :-- | :-- |
+| `meta` | Page `title`, `description` and Open Graph locale (`ogLocale`, e.g. `en_US`). |
+| `ui` | Interface text: the short name of the language (`language`, e.g. `EN`), the label of the link that switches to it (`switchTo`), the theme button label and the section titles. |
+| `intro` | Your `role` and the `bio` paragraphs. Write `{key}` to place a badge from `badges`. |
+| `now` | What you're building: `name`, `tagline`, `period`, `summary`, `description`, `url`, `tags` and an optional `image` (a path in `src/assets/`) with its `imageAlt`. |
+| `experience` | Jobs: `company`, `summary`, `period`, `role` and `points` (shown when the row is opened). |
+| `experiments` | Side projects: `name`, `summary`, `stack`, `description`, `tags` and an optional `repo` URL. |
+
+Empty `now`, `experience` or `experiments` lists hide their section.
 
 ## Tech stack
 
-- [Astro](https://astro.build) — static site, View Transitions for smooth navigation
-- [TypeScript](https://www.typescriptlang.org)
-- [Tailwind CSS](https://tailwindcss.com), Inter and Newsreader (self-hosted via Fontsource)
-- i18n (`es` / `en`) and a light/dark theme
+- [Astro](https://astro.build): static site with no client-side framework; the
+  only JavaScript is the theme toggle.
+- [Tailwind CSS](https://tailwindcss.com), with Inter and Newsreader
+  self-hosted through Fontsource.
+- [Zod](https://zod.dev) (bundled with Astro) to validate `portfolio.json`.
 
-## Development
+## Commands
 
-All commands run from the root of the project:
-
-| Command         | Action                                       |
-| :-------------- | :------------------------------------------- |
-| `bun install`   | Install dependencies                         |
-| `bun dev`       | Start the dev server at `localhost:4321`     |
-| `bun build`     | Build the production site to `./dist/`       |
-| `bun preview`   | Preview the production build locally         |
+| Command           | Action                                      |
+| :---------------- | :------------------------------------------ |
+| `bun install`     | Install dependencies                        |
+| `bun dev`         | Start the dev server at `localhost:4321`    |
+| `bun run build`   | Build the production site to `./dist/`      |
+| `bun run preview` | Preview the production build locally        |
 
 ## Project structure
 
 ```text
+portfolio.json        # All the content: edit this file
+public/               # Favicon and social sharing image
 src/
-├── assets/        # Brand logos, Nelyvo screenshots
-├── components/    # Astro components (no client-side framework)
-├── i18n/          # Translations (es / en)
-├── layouts/       # Base layout
-├── pages/         # Routes (/ and /en)
-└── styles/        # Global styles
+├── assets/           # Badge logos and screenshots referenced from portfolio.json
+├── components/       # One Astro component per section
+├── layouts/          # Page shell: meta tags, structured data, theme
+├── lib/portfolio.ts  # Loads and validates portfolio.json
+├── pages/            # One page per locale, plus robots.txt
+└── styles/           # Global styles and theme colors
 ```
