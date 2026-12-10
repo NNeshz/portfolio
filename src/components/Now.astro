@@ -1,0 +1,42 @@
+---
+import { Image } from "astro:assets";
+import { asset, content, type Locale } from "../lib/portfolio";
+
+interface Props {
+  locale: Locale;
+}
+
+const t = content(Astro.props.locale);
+---
+
+{t.now.length > 0 && (
+  <section>
+    <h2 class="section-title">{t.ui.now}</h2>
+    <div class="space-y-8">
+      {t.now.map((project, i) => (
+        <div>
+          <div class="item-row">
+            <a href={project.url} target="_blank" rel="noopener noreferrer" class="item-name link">{project.name}</a>
+            <span class="item-sub"><span class="item-dot">· </span>{project.tagline}</span>
+            <span class="item-meta">{project.period}</span>
+          </div>
+          <p class="text-[14px] text-muted-foreground pt-1">{project.summary}</p>
+          {project.image && (
+            <a href={project.url} target="_blank" rel="noopener noreferrer" class="block mt-4 border rounded-md overflow-hidden transition-opacity hover:opacity-90">
+              <Image
+                src={asset(project.image)}
+                alt={project.imageAlt ?? project.name}
+                widths={[400, 620, 860, 1240]}
+                sizes="(min-width: 668px) 572px, calc(100vw - 48px)"
+                loading={i === 0 ? "eager" : "lazy"}
+                fetchpriority={i === 0 ? "high" : "auto"}
+                decoding="async"
+                class="block w-full h-auto"
+              />
+            </a>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+)}

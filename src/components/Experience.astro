@@ -1,43 +1,32 @@
 ---
-import { ExperienceItem } from "./ExperienceItem";
-import keandoLogo from "../assets/brands/Keando.jpeg";
-import yaLogo from "../assets/brands/Ya.png";
-import type { Lang } from "../i18n/translations";
-import { translations } from "../i18n/translations";
+import { content, type Locale } from "../lib/portfolio";
 
-const lang = (Astro.currentLocale as Lang) ?? 'es';
-const t = translations[lang].experience;
-const [keando, cargaya, terna] = t.jobs;
+interface Props {
+  locale: Locale;
+}
+
+const t = content(Astro.props.locale);
 ---
 
-<section class="border-b">
-  <div class="max-w-4xl mx-auto px-4 py-12 border-l border-r space-y-4">
-    <h2 class="text-muted-foreground mb-6">{t.title}</h2>
-    <div class="space-y-8">
-      <ExperienceItem
-        title={keando.title}
-        company={keando.company}
-        logo={keandoLogo.src}
-        eagerLogo
-        date={keando.date}
-        description={keando.description as string[]}
-        tags={["Next.js", "TypeScript", "Node.js", "OpenAI API", "RAG", "Vector DB", "MongoDB", "API REST", "WebSockets"]}
-      />
-      <ExperienceItem
-        title={cargaya.title}
-        company={cargaya.company}
-        logo={yaLogo.src}
-        date={cargaya.date}
-        description={cargaya.description as string[]}
-        tags={["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Express", "Stripe", "REST APIs"]}
-      />
-      <ExperienceItem
-        title={terna.title}
-        company={terna.company}
-        date={terna.date}
-        description={terna.description as string[]}
-        tags={["Next.js", "JavaScript", "Node.js", "Stripe", "MongoDB", "Vercel"]}
-      />
-    </div>
-  </div>
-</section>
+{t.experience.length > 0 && (
+  <section>
+    <h2 class="section-title">{t.ui.experience}</h2>
+    {t.experience.map((job) => (
+      <details class="item">
+        <summary class="item-row">
+          <span class="item-name">{job.company}</span>
+          <span class="item-sub"><span class="item-dot">· </span>{job.summary}</span>
+          <span class="item-meta">{job.period}</span>
+        </summary>
+        <div class="item-body">
+          <p class="text-muted-foreground">{job.role}</p>
+          {job.points.length > 0 && (
+            <ul>
+              {job.points.map((point) => <li>{point}</li>)}
+            </ul>
+          )}
+        </div>
+      </details>
+    ))}
+  </section>
+)}

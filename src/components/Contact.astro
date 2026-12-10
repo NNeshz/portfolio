@@ -1,0 +1,18 @@
+---
+import { content, portfolio, type Locale } from "../lib/portfolio";
+
+interface Props {
+  locale: Locale;
+}
+
+const t = content(Astro.props.locale);
+---
+
+{portfolio.contact.length > 0 && (
+  <section>
+    <h2 class="section-title">{t.ui.contact}</h2>
+    {portfolio.contact.map(({ label, handle, url }) => (
+      <p>{label} <a href={url} target="_blank" rel="noopener noreferrer" class="link">{handle}</a></p>
+    ))}
+  </section>
+)}
