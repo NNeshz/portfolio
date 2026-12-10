@@ -20,5 +20,8 @@ pnpm-debug.log*
 # macOS-specific files
 .DS_Store
 
+# vercel project link (created by `vercel link`)
+.vercel/
+
 # jetbrains setting folder
 .idea/

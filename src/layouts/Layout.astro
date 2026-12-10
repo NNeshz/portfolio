@@ -1,11 +1,13 @@
 ---
 import '@fontsource-variable/inter';
-import '@fontsource-variable/newsreader';
+// Newsreader is only used for the name, at weight 500: the static file is
+// about 40% the size of the variable one.
+import '@fontsource/newsreader/500.css';
 import '../styles/global.css';
 // Same files the Fontsource CSS points at; preloaded so the text fonts start
 // downloading with the HTML instead of after the stylesheet is parsed.
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import newsreaderLatin from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
+import newsreaderLatin from '@fontsource/newsreader/files/newsreader-latin-500-normal.woff2?url';
 import { content, localePath, locales, portfolio, type Locale } from '../lib/portfolio';
 
 interface Props {
