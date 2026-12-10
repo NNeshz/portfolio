@@ -1,14 +1,14 @@
 # Portfolio — Neftali Hernández
 
-My personal portfolio: a fast, minimal site built with Astro. Showcases my
-work experience, projects, and skills, with full English/Spanish support.
+My personal portfolio: a fast, minimal, single-column site built with Astro.
+It leads with what I'm building now (Nelyvo), then experience and experiments,
+with full English/Spanish support.
 
 ## Tech stack
 
 - [Astro](https://astro.build) — static site, View Transitions for smooth navigation
-- [React](https://react.dev) islands for interactive bits
 - [TypeScript](https://www.typescriptlang.org)
-- [Tailwind CSS](https://tailwindcss.com)
+- [Tailwind CSS](https://tailwindcss.com), Inter and Newsreader (self-hosted via Fontsource)
 - i18n (`es` / `en`) and a light/dark theme
 
 ## Development
@@ -26,11 +26,10 @@ All commands run from the root of the project:
 
 ```text
 src/
-├── assets/        # Images, brand logos, icons
-├── components/    # Astro + React components
+├── assets/        # Brand logos, Nelyvo screenshots
+├── components/    # Astro components (no client-side framework)
 ├── i18n/          # Translations (es / en)
 ├── layouts/       # Base layout
-├── lib/           # Utilities
 ├── pages/         # Routes (/ and /en)
 └── styles/        # Global styles
 ```
