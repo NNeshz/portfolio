@@ -85,3 +85,9 @@ src/
 ├── pages/            # One page per locale, plus robots.txt
 └── styles/           # Global styles and theme colors
 ```
+
+## License
+
+The code is released under the [MIT License](./LICENSE). The content in
+`portfolio.json` and the images in `src/assets/` and `public/` describe me and
+my work: replace them with your own.
