@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 
 import tailwindcss from '@tailwindcss/vite';
@@ -10,7 +9,12 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://nneshz.xyz',
 
-  integrations: [react(), sitemap()],
+  integrations: [sitemap()],
+
+  // The whole stylesheet is small: inline it so it never blocks the first paint.
+  build: {
+    inlineStylesheets: 'always',
+  },
 
   i18n: {
     defaultLocale: 'es',

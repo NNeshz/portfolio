@@ -1,22 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Me from '../components/Me.astro';
-import Description from '../components/Description.astro';
+import Intro from '../components/Intro.astro';
+import Now from '../components/Now.astro';
 import Experience from '../components/Experience.astro';
-import Projects from '../components/Projects.astro';
 import Experiments from '../components/Experiments.astro';
-import SkillsAndTools from '../components/SkillsAndTools.astro';
-import Footer from '../components/Footer.astro';
+import Contact from '../components/Contact.astro';
 ---
 
 <Layout>
-	<Header />
-	<Me />
-	<Description />
-	<Experience />
-	<Projects />
-	<Experiments />
-	<SkillsAndTools />
-	<Footer />
+	<main class="mx-auto max-w-[620px] px-6 pt-16 pb-24 sm:pt-24 space-y-12">
+		<Intro />
+		<Now />
+		<Experience />
+		<Experiments />
+		<Contact />
+	</main>
 </Layout>

@@ -1,6 +1,11 @@
 ---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/newsreader';
 import '../styles/global.css';
-import { ClientRouter } from 'astro:transitions';
+// Same files the Fontsource CSS points at; preloaded so the text fonts start
+// downloading with the HTML instead of after the stylesheet is parsed.
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import newsreaderLatin from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
 import type { Lang } from '../i18n/translations';
 import { translations } from '../i18n/translations';
 
@@ -34,25 +39,35 @@ const person = {
   ],
   knowsAbout: [
     'React', 'Next.js', 'TypeScript', 'Node.js', 'Astro',
-    'Tailwind CSS', 'PostgreSQL', 'MongoDB', 'LLMs', 'RAG',
+    'Go', 'Tailwind CSS', 'PostgreSQL', 'MongoDB', 'LLMs', 'RAG',
   ],
 };
 
-// Projects and experiments, attributed to the person as software works so
+// Experiments, attributed to the person as software works so
 // search engines and AI crawlers treat them all with the same relevance.
-const works = [...t.projects.items, ...t.experiments.items].map((item) => ({
+const works = t.experiments.items.map((item) => ({
   '@type': 'SoftwareSourceCode',
   name: item.title,
-  description: 'resume' in item ? item.resume : item.description,
+  description: item.description,
   author: { '@id': personId },
   keywords: item.tags,
   ...(item.githubUrl ? { codeRepository: item.githubUrl } : {}),
-  ...('demoUrl' in item && item.demoUrl ? { url: item.demoUrl } : {}),
 }));
+
+const nelyvo = {
+  '@type': 'SoftwareApplication',
+  name: t.now.name,
+  description: t.now.description,
+  url: t.now.url,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  author: { '@id': personId },
+  keywords: t.now.tags,
+};
 
 const structuredData = {
   '@context': 'https://schema.org',
-  '@graph': [person, ...works],
+  '@graph': [person, nelyvo, ...works],
 };
 ---
 
@@ -62,6 +77,8 @@ const structuredData = {
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+		<link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href={newsreaderLatin} as="font" type="font/woff2" crossorigin />
 		<meta name="generator" content={Astro.generator} />
 
 		<title>{t.meta.title}</title>
@@ -96,21 +113,13 @@ const structuredData = {
 		<!-- Structured data (JSON-LD) -->
 		<script type="application/ld+json" set:html={JSON.stringify(structuredData)} is:inline></script>
 
-		<ClientRouter />
 		<script is:inline>
-			function applyTheme() {
+			// Set the theme before first paint to avoid a flash.
+			(function () {
 				const theme = localStorage.getItem('theme');
 				const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-				const shouldBeDark = theme === 'dark' || (!theme && prefersDark);
-				document.documentElement.classList.toggle('dark', shouldBeDark);
-			}
-			applyTheme();
-			// Re-apply before paint after a View Transition swap to avoid theme flash.
-			// Guarded so the listener is bound only once even if this script re-runs.
-			if (!window.__themeSwapBound) {
-				window.__themeSwapBound = true;
-				document.addEventListener('astro:after-swap', applyTheme);
-			}
+				document.documentElement.classList.toggle('dark', theme === 'dark' || (!theme && prefersDark));
+			})();
 		</script>
 	</head>
 	<body>

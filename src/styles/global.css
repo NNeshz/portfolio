@@ -1,9 +1,13 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 
 
 @theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", Georgia, serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -119,6 +123,69 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+}
+
+/* Single-column layout: small grey section labels
+   and <details> rows that open to show the full description. */
+@layer components {
+  .section-title {
+    @apply text-[13px] font-medium text-muted-foreground mb-3;
+  }
+
+  .link {
+    @apply underline decoration-foreground/25 underline-offset-[3px] transition-colors hover:decoration-foreground;
+  }
+
+  /* Name, summary and dates of a row. On phones: name and dates on the first
+     line, the summary on its own full-width line below. From sm up all three
+     sit on one line: name · summary ........ dates */
+  .item-row {
+    @apply grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 py-1.5;
+    @apply sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-[0.3em];
+  }
+  .item-row .item-name {
+    @apply col-start-1 row-start-1 whitespace-nowrap;
+  }
+  .item-row .item-meta {
+    @apply col-start-2 row-start-1 sm:col-start-3 sm:pl-3;
+  }
+  .item-row .item-sub {
+    @apply col-span-2 row-start-2 sm:col-span-1 sm:col-start-2 sm:row-start-1;
+  }
+  .item summary {
+    @apply cursor-pointer list-none rounded-sm;
+  }
+  .item summary::-webkit-details-marker {
+    display: none;
+  }
+  .item summary:hover .item-name,
+  .item[open] summary .item-name {
+    @apply underline decoration-foreground/25 underline-offset-[3px];
+  }
+  /* On phones the summary drops to its own line under the name instead of
+     wrapping mid-phrase next to the dates; from sm up it sits inline. */
+  .item-sub {
+    @apply text-muted-foreground;
+  }
+  .item-dot {
+    @apply hidden sm:inline;
+  }
+  .item-meta {
+    @apply text-[13px] text-muted-foreground whitespace-nowrap pt-0.5;
+  }
+  .item-body {
+    @apply pb-3 pt-1 space-y-2 text-[14px];
+  }
+  .item-body ul {
+    @apply space-y-1.5 list-disc pl-4 marker:text-muted-foreground/60;
   }
 }

@@ -1,0 +1,33 @@
+---
+import { Image } from "astro:assets";
+import landingEs from "../assets/nelyvo/landing-es.png";
+import landingEn from "../assets/nelyvo/landing-en.png";
+import type { Lang } from "../i18n/translations";
+import { translations } from "../i18n/translations";
+
+const lang = (Astro.currentLocale as Lang) ?? 'es';
+const t = translations[lang].now;
+const landing = lang === 'en' ? landingEn : landingEs;
+---
+
+<section>
+  <h2 class="section-title">{t.title}</h2>
+  <div class="item-row">
+    <a href={t.url} target="_blank" rel="noopener noreferrer" class="item-name link">{t.name}</a>
+    <span class="item-sub"><span class="item-dot">· </span>{t.tagline}</span>
+    <span class="item-meta">{t.years}</span>
+  </div>
+  <p class="text-[14px] text-muted-foreground pt-1">{t.summary}</p>
+  <a href={t.url} target="_blank" rel="noopener noreferrer" class="block mt-4 border rounded-md overflow-hidden transition-opacity hover:opacity-90">
+    <Image
+      src={landing}
+      alt={t.imageAlt}
+      widths={[400, 620, 860, 1240]}
+      sizes="(min-width: 668px) 572px, calc(100vw - 48px)"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      class="block w-full h-auto"
+    />
+  </a>
+</section>

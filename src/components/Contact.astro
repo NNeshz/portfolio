@@ -1,0 +1,12 @@
+---
+import type { Lang } from "../i18n/translations";
+import { translations } from "../i18n/translations";
+
+const lang = (Astro.currentLocale as Lang) ?? 'es';
+const t = translations[lang].contact;
+---
+
+<section>
+  <h2 class="section-title">{t.title}</h2>
+  <p>X <a href="https://x.com/nneshz" target="_blank" rel="noopener noreferrer" class="link">@nneshz</a></p>
+</section>
