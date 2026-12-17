@@ -20,7 +20,7 @@ can make it yours without touching any code.
 3. Replace the images:
    - `src/assets/`: logos for the badges and screenshots for "Now" (any
      png, jpg, webp, avif or svg; they are optimized at build time).
-   - `public/card.png`: the social sharing image (1200×630).
+   - `public/card.png`: the social sharing image (2400×1260).
    - `public/logo.svg`: the favicon.
 4. Run `bun dev` and open `http://localhost:4321`.
 5. Deploy the `dist/` folder from `bun run build` to any static host (Vercel,
