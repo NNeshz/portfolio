@@ -22,12 +22,15 @@ const t = content(Astro.props.locale);
           <p>{item.description}</p>
           <p class="text-muted-foreground">
             {item.tags.join(" · ")}
-            {item.repo && (
+            {[
+              { href: item.url, label: t.ui.viewDemo },
+              { href: item.repo, label: t.ui.viewCode },
+            ].filter(({ href }) => href).map(({ href, label }, i) => (
               <>
-                {item.tags.length > 0 && " · "}
-                <a href={item.repo} target="_blank" rel="noopener noreferrer" class="link text-foreground">{t.ui.viewCode} ↗</a>
+                {(i > 0 || item.tags.length > 0) && " · "}
+                <a href={href} target="_blank" rel="noopener noreferrer" class="link text-foreground whitespace-nowrap">{label} ↗</a>
               </>
-            )}
+            ))}
           </p>
         </div>
       </details>

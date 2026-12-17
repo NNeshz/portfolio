@@ -4,6 +4,7 @@ import Intro from "../components/Intro.astro";
 import Now from "../components/Now.astro";
 import Experience from "../components/Experience.astro";
 import Experiments from "../components/Experiments.astro";
+import Certificates from "../components/Certificates.astro";
 import Contact from "../components/Contact.astro";
 import { locales, portfolio, type Locale } from "../lib/portfolio";
 
@@ -28,6 +29,7 @@ const { locale } = Astro.props;
     <Now locale={locale} />
     <Experience locale={locale} />
     <Experiments locale={locale} />
+    <Certificates locale={locale} />
     <Contact locale={locale} />
   </main>
 </Layout>

@@ -6,12 +6,12 @@
     "ogImage": "/card.png"
   },
   "person": {
-    "name": "Neftali Hernández",
-    "jobTitle": "Full Stack Developer",
+    "name": "Neftalí Hernández",
+    "jobTitle": "Full Stack & AI Engineer",
     "email": "nneftahdez@gmail.com",
     "twitter": "@nneshz",
     "sameAs": [
-      "https://github.com/nneshz",
+      "https://github.com/NNeshz",
       "https://www.linkedin.com/in/nneshz/",
       "https://x.com/nneshz"
     ],
@@ -22,14 +22,31 @@
       "Node.js",
       "Astro",
       "Go",
+      "Python",
       "Tailwind CSS",
       "PostgreSQL",
       "MongoDB",
       "LLMs",
-      "RAG"
+      "RAG",
+      "MCP"
     ]
   },
   "contact": [
+    {
+      "label": "Email",
+      "handle": "nneftahdez@gmail.com",
+      "url": "mailto:nneftahdez@gmail.com"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "in/nneshz",
+      "url": "https://www.linkedin.com/in/nneshz/"
+    },
+    {
+      "label": "GitHub",
+      "handle": "NNeshz",
+      "url": "https://github.com/NNeshz"
+    },
     {
       "label": "X",
       "handle": "@nneshz",
@@ -57,8 +74,8 @@
   "locales": {
     "es": {
       "meta": {
-        "title": "Neftali Hernández | Full Stack Developer",
-        "description": "Full Stack Developer. Construyo Nelyvo, una app de cobranza para academias y escuelas en México. React, Next.js, TypeScript, Node.js y Go.",
+        "title": "Neftalí Hernández | Full Stack & AI Engineer",
+        "description": "Full Stack & AI Engineer. Construyo agentes de IA y sistemas de pago en producción con TypeScript, React, Node.js, Go y Python. Remoto o híbrido en CDMX o Puebla.",
         "ogLocale": "es_ES"
       },
       "ui": {
@@ -67,23 +84,26 @@
         "theme": "Cambiar tema",
         "now": "Ahora",
         "experience": "Experiencia",
-        "experiments": "Experimentos",
+        "experiments": "Proyectos",
+        "certificates": "Certificados",
         "contact": "Saluda",
+        "viewDemo": "Ver demo",
         "viewCode": "Ver código"
       },
       "intro": {
-        "role": "Full Stack Developer",
+        "role": "Full Stack & AI Engineer",
         "bio": [
-          "Hola, soy Neftali. Construyo productos completos, del backend a la interfaz. Hoy estoy construyendo {nelyvo}, una app de cobranza para academias y escuelas en México.",
-          "Antes hice agentes con IA en {keando}, pagos para fintech en {cargaya} y e-commerce en {terna}."
+          "Hola, soy Neftalí. Construyo agentes de IA y sistemas de pago que funcionan en producción, del backend a la interfaz. Más de 5 años con TypeScript, React y Node.js; hoy también con Go y Python.",
+          "Hoy construyo {nelyvo}, cobranza para academias y escuelas en México. Antes hice agentes con IA en {keando}, pagos para fintech en {cargaya} y e-commerce en {terna}.",
+          "Busco mi siguiente equipo: remoto, o híbrido en Ciudad de México o Puebla. Inglés B2/C1."
         ]
       },
       "now": [
         {
           "name": "Nelyvo",
           "tagline": "Cobranza para academias y escuelas",
-          "period": "2026 – hoy",
-          "summary": "Ves quién debe y le cobras en un clic, por WhatsApp o con CoDi. API en Go y panel en TanStack, construido de punta a punta por mí (y Claude).",
+          "period": "Nov 2026 – hoy",
+          "summary": "Cobra las mensualidades de varios hermanos en una sola solicitud CoDi, marca cada una como pagada y genera el recibo. Ya tiene sus 3 primeros usuarios. API en Go, PostgreSQL y panel en TanStack, construido de punta a punta por mí.",
           "description": "App de cobranza para academias, clubes deportivos y escuelas en México. Responde una pregunta: ¿quién me debe?",
           "url": "https://nelyvo.app",
           "image": "nelyvo/landing-es.png",
@@ -100,13 +120,25 @@
       ],
       "experience": [
         {
+          "company": "Proyectos independientes",
+          "summary": "Agentes de IA, MCP y herramientas",
+          "period": "2026 – hoy",
+          "role": "Full Stack & AI Engineer · Feb 2026 – hoy",
+          "points": [
+            "Construí QueryEasy, un agente que convierte preguntas en SQL validado y de solo lectura, con evaluaciones contra consultas de referencia.",
+            "Diseñé Retorno, un motor que recomienda cargas de regreso a transportistas, disponible como API REST y servidor MCP.",
+            "Creé herramientas públicas en Python, Go y JavaScript, entre ellas un RAG de terminal que cita sus fuentes."
+          ]
+        },
+        {
           "company": "Keando",
           "summary": "Agentes con IA (LLMs, MCPs y RAG)",
           "period": "2023 – 2025",
           "role": "Full Stack Developer · Jul 2023 – Nov 2025",
           "points": [
-            "Construí agentes conversacionales con LLMs (GPT-4, Claude) y RAG para más de 10 clientes, reduciendo el tiempo medio de primera respuesta en un 65%.",
-            "Entregué más de 15 aplicaciones web a medida para retail, salud y logística, con bases de datos en producción de más de 5,000 usuarios activos."
+            "Reduje 65% el tiempo promedio de primera respuesta con agentes de IA (GPT-4, Claude y RAG) para más de 10 clientes.",
+            "Entregué 14 aplicaciones web a medida para retail, salud y logística con Next.js, TypeScript y Node.js, con más de 5,000 usuarios activos.",
+            "Automaticé el procesamiento de datos con pipelines ETL y tareas programadas."
           ]
         },
         {
@@ -116,7 +148,8 @@
           "role": "Full Stack Developer · Nov 2022 – Jul 2023",
           "points": [
             "Implementé pagos digitales (PSE, Bancolombia y billeteras) para una fintech de transporte con más de 200 transportadores activos, con un 99.5% de transacciones exitosas.",
-            "Construí dashboards con informes generados con IA que redujeron el tiempo de reporte de 2 horas a 5 minutos."
+            "Construí dashboards con informes generados con IA que redujeron el tiempo de reporte de 2 horas a 5 minutos.",
+            "Automaticé la conciliación de pagos en las herramientas internas."
           ]
         },
         {
@@ -125,17 +158,63 @@
           "period": "2020 – 2022",
           "role": "Full Stack Developer & Freelance · Feb 2020 – Oct 2022",
           "points": [
-            "Desarrollé tiendas de e-commerce desde cero, con pagos con Stripe y una conversión promedio del 2.8%.",
+            "Desarrollé tiendas de e-commerce desde cero para más de 10 clientes, con pagos con Stripe y una conversión promedio del 2.8%.",
             "Construí un sistema de punto de venta (POS) con control de inventario que redujo las discrepancias de stock en un 75%."
           ]
         }
       ],
       "experiments": [
         {
+          "name": "Retorno",
+          "summary": "Cargas de regreso (concepto no oficial)",
+          "stack": "TypeScript",
+          "description": "Muchos camiones regresan vacíos después de entregar; Retorno le recomienda al transportista la mejor carga de regreso, con una API REST y un servidor MCP con 4 herramientas de solo lectura. En una simulación de 7 días con 25 camiones, las millas vacías bajaron de 34.4% a 22.1%. Concepto no oficial, sin afiliación con BeGo y con datos sintéticos.",
+          "tags": [
+            "TypeScript",
+            "Next.js",
+            "MCP",
+            "PostgreSQL",
+            "Claude"
+          ],
+          "url": "https://bego-demo.vercel.app",
+          "repo": "https://github.com/NNeshz/bego-demo"
+        },
+        {
+          "name": "QueryEasy",
+          "summary": "Preguntas en lenguaje natural a SQL",
+          "stack": "TypeScript",
+          "description": "Consultar una base de datos exige saber SQL; QueryEasy es un agente que convierte preguntas en consultas de PostgreSQL y grafica el resultado. El servidor valida cada consulta sobre el AST de Postgres, rechaza las que superan un límite de costo y las ejecuta con un rol de solo lectura. Incluye evaluaciones que comparan sus respuestas con SQL de referencia.",
+          "tags": [
+            "TypeScript",
+            "Next.js",
+            "Hono",
+            "PostgreSQL",
+            "AI SDK",
+            "Claude"
+          ],
+          "repo": "https://github.com/NNeshz/queryeasy"
+        },
+        {
+          "name": "know-cli",
+          "summary": "RAG desde la terminal y por MCP",
+          "stack": "Python",
+          "description": "La información de manuales y procedimientos existe, pero cuesta encontrarla; know-cli indexa una carpeta de documentos y responde preguntas con Claude, citando las fuentes. Funciona como CLI y como servidor MCP, y si la respuesta no está en los documentos, lo dice. La búsqueda es léxica (TF-IDF) o semántica, y solo los embeddings usan Gemini.",
+          "tags": [
+            "Python",
+            "RAG",
+            "Claude",
+            "MCP",
+            "Typer",
+            "Gemini Embeddings",
+            "NumPy"
+          ],
+          "repo": "https://github.com/NNeshz/know-cli"
+        },
+        {
           "name": "PageKeys",
           "summary": "Atajos de teclado para cualquier sitio",
           "stack": "Chrome",
-          "description": "Extensión de Chrome (Manifest V3) para crear atajos de teclado en cualquier sitio web: señalas el botón con el mouse, eliges la tecla y listo, sin escribir código ni selectores CSS. Genera selectores robustos que siguen funcionando aunque el sitio cambie su diseño, y soporta secuencias de teclas estilo Gmail como \"g i\".",
+          "description": "Extensión de Chrome para crear atajos de teclado en cualquier sitio: señalas un botón, eliges la tecla y listo. Guarda pistas de cada elemento para seguir encontrándolo aunque el sitio cambie su diseño.",
           "tags": [
             "JavaScript",
             "Chrome Extension",
@@ -143,28 +222,30 @@
             "chrome.storage API"
           ],
           "repo": "https://github.com/NNeshz/pagekeys"
+        }
+      ],
+      "certificates": [
+        {
+          "name": "Building with the Claude API",
+          "issuer": "Anthropic",
+          "url": "https://academy.claude.com/verify/574193c55ff9c583cd2490a3232fee3f"
         },
         {
-          "name": "know-cli",
-          "summary": "RAG desde la terminal",
-          "stack": "Python",
-          "description": "CLI en Python que indexa una carpeta de documentos y responde preguntas en lenguaje natural citando sus fuentes. Tiene dos modos de búsqueda con la misma interfaz, léxico (TF-IDF, sin API) y semántico (embeddings de Gemini), y se niega a inventar cuando la respuesta no está en los documentos.",
-          "tags": [
-            "Python",
-            "RAG",
-            "Typer",
-            "Gemini",
-            "Embeddings",
-            "NumPy"
-          ],
-          "repo": "https://github.com/NNeshz/know-cli"
+          "name": "Introduction to Model Context Protocol",
+          "issuer": "Anthropic",
+          "url": "https://academy.claude.com/verify/193e713b4ca227170fef3363b0f62bde"
+        },
+        {
+          "name": "Model Context Protocol: Advanced Topics",
+          "issuer": "Anthropic",
+          "url": "https://academy.claude.com/verify/54012bd4f9b8678b1e8fe35fda977033"
         }
       ]
     },
     "en": {
       "meta": {
-        "title": "Neftali Hernández | Full Stack Developer",
-        "description": "Full Stack Developer. I build Nelyvo, a payment collection app for academies and schools in Mexico. React, Next.js, TypeScript, Node.js, and Go.",
+        "title": "Neftalí Hernández | Full Stack & AI Engineer",
+        "description": "Full Stack & AI Engineer. I build production AI agents and payment systems with TypeScript, React, Node.js, Go, and Python. Remote, or hybrid in Mexico City or Puebla.",
         "ogLocale": "en_US"
       },
       "ui": {
@@ -173,23 +254,26 @@
         "theme": "Toggle theme",
         "now": "Now",
         "experience": "Experience",
-        "experiments": "Experiments",
+        "experiments": "Projects",
+        "certificates": "Certificates",
         "contact": "Say hi",
+        "viewDemo": "View demo",
         "viewCode": "View code"
       },
       "intro": {
-        "role": "Full Stack Developer",
+        "role": "Full Stack & AI Engineer",
         "bio": [
-          "Hi, I'm Neftali. I build complete products, from the backend to the interface. Right now I'm building {nelyvo}, payment collection for academies and schools in Mexico.",
-          "Before that I built AI agents at {keando}, fintech payments at {cargaya} and e-commerce at {terna}."
+          "Hi, I'm Neftalí. I build AI agents and payment systems that run in production, from the backend to the interface. 5+ years with TypeScript, React, and Node.js, and now Go and Python too.",
+          "Right now I'm building {nelyvo}, payment collection for academies and schools in Mexico. Before that I built AI agents at {keando}, fintech payments at {cargaya}, and e-commerce at {terna}.",
+          "I'm looking for my next team: remote, or hybrid in Mexico City or Puebla. English level: B2/C1."
         ]
       },
       "now": [
         {
           "name": "Nelyvo",
           "tagline": "Payment collection for academies and schools",
-          "period": "2026 – now",
-          "summary": "See who owes and collect in one click, by WhatsApp or CoDi. Go API, TanStack dashboard, built end to end by me (and Claude).",
+          "period": "Nov 2026 – now",
+          "summary": "Collects monthly fees for several siblings in a single CoDi request, marks each one as paid, and generates the receipt. It already has its first 3 users. Go API, PostgreSQL, and a TanStack dashboard, built end to end by me.",
           "description": "Payment collection app for academies, sports clubs, and schools in Mexico. It answers one question: who owes me?",
           "url": "https://nelyvo.app",
           "image": "nelyvo/landing-en.png",
@@ -206,13 +290,25 @@
       ],
       "experience": [
         {
+          "company": "Independent projects",
+          "summary": "AI agents, MCP, and tools",
+          "period": "2026 – now",
+          "role": "Full Stack & AI Engineer · Feb 2026 – now",
+          "points": [
+            "Built QueryEasy, an agent that turns questions into validated, read-only SQL, with evals against reference queries.",
+            "Designed Retorno, an engine that recommends return loads to truckers, available as a REST API and an MCP server.",
+            "Released public tools in Python, Go, and JavaScript, including a terminal RAG that cites its sources."
+          ]
+        },
+        {
           "company": "Keando",
           "summary": "AI agents with LLMs, MCPs, and RAG",
           "period": "2023 – 2025",
           "role": "Full Stack Developer · Jul 2023 – Nov 2025",
           "points": [
-            "Built LLM-powered conversational agents (GPT-4, Claude) with RAG for 10+ clients, reducing average first-response time by 65%.",
-            "Delivered 15+ custom web applications across retail, healthcare, and logistics, with production databases serving 5,000+ active users."
+            "Cut average first-response time by 65% with AI agents (GPT-4, Claude, and RAG) for 10+ clients.",
+            "Delivered 14 custom web applications for retail, healthcare, and logistics with Next.js, TypeScript, and Node.js, serving 5,000+ active users.",
+            "Automated data processing with ETL pipelines and scheduled jobs."
           ]
         },
         {
@@ -222,7 +318,8 @@
           "role": "Full Stack Developer · Nov 2022 – Jul 2023",
           "points": [
             "Implemented digital payments (PSE, Bancolombia, and wallets) for a cargo transport fintech with 200+ active transporters, at a 99.5% transaction success rate.",
-            "Built dashboards with AI-generated reports that cut reporting time from 2 hours to 5 minutes."
+            "Built dashboards with AI-generated reports that cut reporting time from 2 hours to 5 minutes.",
+            "Automated payment reconciliation in the internal tools."
           ]
         },
         {
@@ -231,17 +328,63 @@
           "period": "2020 – 2022",
           "role": "Full Stack Developer & Freelance · Feb 2020 – Oct 2022",
           "points": [
-            "Built e-commerce stores from scratch, with Stripe payments and an average 2.8% conversion rate.",
+            "Built e-commerce stores from scratch for 10+ clients, with Stripe payments and an average 2.8% conversion rate.",
             "Built a point-of-sale (POS) system with inventory control that reduced stock discrepancies by 75%."
           ]
         }
       ],
       "experiments": [
         {
+          "name": "Retorno",
+          "summary": "Return loads (unofficial concept)",
+          "stack": "TypeScript",
+          "description": "Many trucks drive home empty after a delivery; Retorno recommends the best return load to the trucker, through a REST API and an MCP server with 4 read-only tools. In a 7-day simulation with 25 trucks, empty miles dropped from 34.4% to 22.1%. Unofficial concept, not affiliated with BeGo, built on synthetic data.",
+          "tags": [
+            "TypeScript",
+            "Next.js",
+            "MCP",
+            "PostgreSQL",
+            "Claude"
+          ],
+          "url": "https://bego-demo.vercel.app",
+          "repo": "https://github.com/NNeshz/bego-demo"
+        },
+        {
+          "name": "QueryEasy",
+          "summary": "Plain-language questions to SQL",
+          "stack": "TypeScript",
+          "description": "Querying a database means knowing SQL; QueryEasy is an agent that turns questions into PostgreSQL queries and charts the result. The server validates every query on the Postgres AST, rejects those above a cost limit, and runs them with a read-only role. It includes evals that compare its answers with reference SQL.",
+          "tags": [
+            "TypeScript",
+            "Next.js",
+            "Hono",
+            "PostgreSQL",
+            "AI SDK",
+            "Claude"
+          ],
+          "repo": "https://github.com/NNeshz/queryeasy"
+        },
+        {
+          "name": "know-cli",
+          "summary": "RAG from the terminal and over MCP",
+          "stack": "Python",
+          "description": "The answers are in the manuals, but they're hard to find; know-cli indexes a folder of documents and answers questions with Claude, citing its sources. It works as a CLI and as an MCP server, and says so when the answer isn't in the documents. Search is lexical (TF-IDF) or semantic, and Gemini is used only for embeddings.",
+          "tags": [
+            "Python",
+            "RAG",
+            "Claude",
+            "MCP",
+            "Typer",
+            "Gemini Embeddings",
+            "NumPy"
+          ],
+          "repo": "https://github.com/NNeshz/know-cli"
+        },
+        {
           "name": "PageKeys",
           "summary": "Keyboard shortcuts for any site",
           "stack": "Chrome",
-          "description": "Chrome extension (Manifest V3) to create keyboard shortcuts on any website: point at a button with the mouse, pick a key, and you're done, no code or CSS selectors required. It generates robust selectors that keep working when the site changes its layout, and supports Gmail-style key sequences like \"g i\".",
+          "description": "Chrome extension that adds keyboard shortcuts to any site: point at a button, pick a key, and you're done. It stores hints about each element so it can still find it when the site changes its layout.",
           "tags": [
             "JavaScript",
             "Chrome Extension",
@@ -249,21 +392,23 @@
             "chrome.storage API"
           ],
           "repo": "https://github.com/NNeshz/pagekeys"
+        }
+      ],
+      "certificates": [
+        {
+          "name": "Building with the Claude API",
+          "issuer": "Anthropic",
+          "url": "https://academy.claude.com/verify/574193c55ff9c583cd2490a3232fee3f"
         },
         {
-          "name": "know-cli",
-          "summary": "RAG from the terminal",
-          "stack": "Python",
-          "description": "Python CLI that indexes a folder of documents and answers natural-language questions while citing its sources. It has two retrieval modes behind the same interface, lexical (TF-IDF, no API) and semantic (Gemini embeddings), and it refuses to make things up when the answer isn't in the documents.",
-          "tags": [
-            "Python",
-            "RAG",
-            "Typer",
-            "Gemini",
-            "Embeddings",
-            "NumPy"
-          ],
-          "repo": "https://github.com/NNeshz/know-cli"
+          "name": "Introduction to Model Context Protocol",
+          "issuer": "Anthropic",
+          "url": "https://academy.claude.com/verify/193e713b4ca227170fef3363b0f62bde"
+        },
+        {
+          "name": "Model Context Protocol: Advanced Topics",
+          "issuer": "Anthropic",
+          "url": "https://academy.claude.com/verify/54012bd4f9b8678b1e8fe35fda977033"
         }
       ]
     }

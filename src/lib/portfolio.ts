@@ -25,7 +25,9 @@ const localeSchema = z.object({
     now: text,
     experience: text,
     experiments: text,
+    certificates: text,
     contact: text,
+    viewDemo: text,
     viewCode: text,
   }),
   intro: z.object({
@@ -63,9 +65,19 @@ const localeSchema = z.object({
       stack: text,
       description: text,
       tags: z.array(text).default([]),
+      /** Live demo. */
+      url: url.optional(),
       repo: url.optional(),
     }),
   ),
+  certificates: z.array(
+    z.object({
+      name: text,
+      issuer: text,
+      /** Verification page. */
+      url: url.optional(),
+    }),
+  ).default([]),
 });
 
 const schema = z
@@ -86,6 +98,7 @@ const schema = z
       sameAs: z.array(url).default([]),
       knowsAbout: z.array(text).default([]),
     }),
+    /** `url` also accepts mailto: links. */
     contact: z.array(z.object({ label: text, handle: text, url })),
     badges: z.record(
       z.object({

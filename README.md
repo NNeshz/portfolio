@@ -1,8 +1,8 @@
-# Portfolio — Neftali Hernández
+# Portfolio — Neftalí Hernández
 
 A fast, minimal, single-column portfolio built with Astro. It leads with what
-you're building now, then experience and experiments, in as many languages as
-you want. Live at [nneshz.xyz](https://nneshz.xyz).
+you're building now, then experience, projects and certificates, in as many
+languages as you want. Live at [nneshz.xyz](https://nneshz.xyz).
 
 All the content lives in one file, [`portfolio.json`](./portfolio.json), so you
 can make it yours without touching any code.
@@ -38,7 +38,7 @@ found stops the build with a message that says what to fix.
 | `site.defaultLocale` | Locale served at `/`. Every other locale is served at `/<locale>/`. |
 | `site.favicon`, `site.ogImage` | Paths of files in `public/`. |
 | `person` | Name, job title and, optionally, email, Twitter/X handle, profile links (`sameAs`) and skills (`knowsAbout`). Used in the header and in the structured data for search engines. |
-| `contact` | Links shown under the last section, e.g. `{ "label": "X", "handle": "@you", "url": "https://x.com/you" }`. |
+| `contact` | Links shown under the last section, e.g. `{ "label": "X", "handle": "@you", "url": "https://x.com/you" }`. `mailto:` URLs work too. |
 | `badges` | Inline badges for the bio, by key: `label`, optional `url` and optional `logo` (a path in `src/assets/`). Without a logo the badge shows the first letter of the label. |
 | `locales.<locale>` | The content of each language (below). Add or remove locales freely; with a single locale, the language switcher disappears. |
 
@@ -51,9 +51,10 @@ Inside each locale:
 | `intro` | Your `role` and the `bio` paragraphs. Write `{key}` to place a badge from `badges`. |
 | `now` | What you're building: `name`, `tagline`, `period`, `summary`, `description`, `url`, `tags` and an optional `image` (a path in `src/assets/`) with its `imageAlt`. |
 | `experience` | Jobs: `company`, `summary`, `period`, `role` and `points` (shown when the row is opened). |
-| `experiments` | Side projects: `name`, `summary`, `stack`, `description`, `tags` and an optional `repo` URL. |
+| `experiments` | Side projects: `name`, `summary`, `stack`, `description`, `tags` and optional `url` (live demo) and `repo` links. |
+| `certificates` | Optional list of certificates: `name`, `issuer` and an optional verification `url`. |
 
-Empty `now`, `experience` or `experiments` lists hide their section.
+Empty `now`, `experience`, `experiments` or `certificates` lists hide their section.
 
 ## Tech stack
 

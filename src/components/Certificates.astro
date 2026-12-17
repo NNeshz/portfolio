@@ -1,0 +1,25 @@
+---
+import { content, type Locale } from "../lib/portfolio";
+
+interface Props {
+  locale: Locale;
+}
+
+const t = content(Astro.props.locale);
+---
+
+{t.certificates.length > 0 && (
+  <section>
+    <h2 class="section-title">{t.ui.certificates}</h2>
+    {t.certificates.map(({ name, issuer, url }) => (
+      <div class="item-row">
+        {url ? (
+          <a href={url} target="_blank" rel="noopener noreferrer" class="item-name link whitespace-normal">{name}</a>
+        ) : (
+          <span class="item-name whitespace-normal">{name}</span>
+        )}
+        <span class="item-meta">{issuer}</span>
+      </div>
+    ))}
+  </section>
+)}

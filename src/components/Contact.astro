@@ -12,7 +12,7 @@ const t = content(Astro.props.locale);
   <section>
     <h2 class="section-title">{t.ui.contact}</h2>
     {portfolio.contact.map(({ label, handle, url }) => (
-      <p>{label} <a href={url} target="_blank" rel="noopener noreferrer" class="link">{handle}</a></p>
+      <p>{label}{" "}<a href={url} {...(url.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" })} class="link">{handle}</a></p>
     ))}
   </section>
 )}

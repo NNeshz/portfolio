@@ -23,7 +23,7 @@ const ogImageURL = new URL(site.ogImage, Astro.site);
 const personId = new URL('#person', Astro.site).href;
 
 // Structured data (JSON-LD): the person, what they are building now and their
-// experiments, so search engines and AI crawlers can read them.
+// projects, so search engines and AI crawlers can read them.
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -37,6 +37,13 @@ const structuredData = {
       ...(person.email ? { email: `mailto:${person.email}` } : {}),
       sameAs: person.sameAs,
       knowsAbout: person.knowsAbout,
+      hasCredential: t.certificates.map((certificate) => ({
+        '@type': 'EducationalOccupationalCredential',
+        name: certificate.name,
+        credentialCategory: 'certificate',
+        recognizedBy: { '@type': 'Organization', name: certificate.issuer },
+        ...(certificate.url ? { url: certificate.url } : {}),
+      })),
     },
     ...t.now.map((project) => ({
       '@type': 'SoftwareApplication',
@@ -52,6 +59,7 @@ const structuredData = {
       description: item.description,
       author: { '@id': personId },
       keywords: item.tags,
+      ...(item.url ? { url: item.url } : {}),
       ...(item.repo ? { codeRepository: item.repo } : {}),
     })),
   ],
